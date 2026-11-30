@@ -125,6 +125,11 @@ def to_llms_txt(pages: list[Page], *, site_name: str, site_url: str, tagline: st
     grouped by Diataxis type, because that grouping tells an assistant what
     kind of answer each page can support.
 
+    Stale pages go in a section named for what they are. Version 1 of the
+    proposal reserved `## Optional` for links a model could skip; v2 removed
+    that meaning and v2.1 (November 2026) removed the convention, so a
+    descriptive heading is the only label any reader will understand.
+
     Example:
         >>> from datetime import date
         >>> from .frontmatter import PageMeta
@@ -132,6 +137,11 @@ def to_llms_txt(pages: list[Page], *, site_name: str, site_url: str, tagline: st
         >>> p = Page(Path("docs/how-to/install.md"), m, "", ())
         >>> out = to_llms_txt([p], site_name="Demo", site_url="https://x.test", tagline="A demo.")
         >>> "# Demo" in out and "## How-to guides" in out
+        True
+        >>> old = PageMeta("Legacy", "Old setup.", "how-to", "developer", date(2020, 1, 1))
+        >>> out = to_llms_txt([Page(Path("docs/how-to/legacy.md"), old, "", ())],
+        ...                   site_name="Demo", site_url="https://x.test", tagline="A demo.")
+        >>> "## Not recently reviewed" in out and "## Optional" not in out
         True
     """
     order = [
@@ -163,7 +173,7 @@ def to_llms_txt(pages: list[Page], *, site_name: str, site_url: str, tagline: st
 
     stale = [p for p in pages if p.meta.is_stale]
     if stale:
-        out.append("## Optional")
+        out.append("## Not recently reviewed")
         out.append("")
         out.append("Pages not reviewed in over a year. Treat with lower confidence.")
         out.append("")
