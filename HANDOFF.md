@@ -14,3 +14,4 @@ NEXT (John): push ac629dd and earlier local commits.
 NEXT: none required for the interview; fieldguide records style-guide and single-sourcing as full from this repo.
 WHY: single-sourcing exposed a leak; without expansion the retrieval artifacts would have indexed include lines.
 Commit messages: no Co-Authored-By or Claude-Session trailers.
+DONE (2026-11-30): llms.txt stale section renamed '## Optional' -> '## Not recently reviewed' (llms.txt v2.1 dropped Optional); doctest added (ee47952).
