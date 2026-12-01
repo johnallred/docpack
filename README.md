@@ -115,7 +115,7 @@ with them.
 
 ```bash
 docpack docs --check                      # validate the content model
-python3 -m pytest -q                       # 153 tests: units, doctests, doc samples
+python3 -m pytest -q                       # 155 tests: units, doctests, doc samples
 python3 scripts/check_links.py docs/ --check-anchors
 vale docs/                                # prose (install separately: https://vale.sh)
 mkdocs build --strict                     # the site, warnings are errors
@@ -223,7 +223,7 @@ mcp_server/          MCP server exposing the docs to agents
 
 ## Status
 
-Every command in this README has been run. 153 tests cover the library, its
+Every command in this README has been run. 155 tests cover the library, its
 docstrings, every executable sample in the documentation, and the SEO hook.
 Retrieval scores are published in
 [Evaluating retrieval](docs/explanation/evaluating-retrieval.md) and gated in
